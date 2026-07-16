@@ -35,6 +35,7 @@ import type {
   TestEndpointResponse,
 } from '../main/connection-ipc';
 import type { ImageGenerationSettingsView } from '../main/image-generation-settings';
+import type { OpenZavodPackageResult } from '../main/zavod/package-ipc';
 
 export type {
   ClaudeCodeUserType,
@@ -694,6 +695,10 @@ const api = {
       ipcRenderer.on('codesign:files:v1:changed', listener);
       return () => ipcRenderer.removeListener('codesign:files:v1:changed', listener);
     },
+  },
+  zavod: {
+    openPackage: () =>
+      ipcRenderer.invoke('zavod:v1:open-package') as Promise<OpenZavodPackageResult>,
   },
   snapshots: {
     listDesigns: () =>

@@ -39,6 +39,7 @@ import {
 import { initStorageSettings } from './storage-settings';
 import { getUpdateErrorMessage, isMissingUpdateMetadataError } from './update-errors';
 import { registerWorkspaceProtocolHandler, registerWorkspaceScheme } from './workspace-protocol';
+import { registerZavodPackageIpc } from './zavod/package-ipc';
 
 // Re-exports kept for index.workspace.test.ts and any external callers.
 export { createRuntimeTextEditorFs, resolveLocalAssetRefs } from './ipc/runtime-fs';
@@ -270,6 +271,7 @@ if (!IS_VITEST) {
       if (dbResult.ok) {
         registerSnapshotsIpc(dbResult.db);
         registerWorkspaceIpc(dbResult.db, getMainWindow);
+        registerZavodPackageIpc({ db: dbResult.db, getMainWindow });
         registerWorkspaceProtocolHandler({
           db: dbResult.db,
           logger: getLogger('workspace-protocol'),
