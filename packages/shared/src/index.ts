@@ -36,6 +36,12 @@ export {
   validateDesignMd,
 } from './design-md';
 export { DEFAULT_SOURCE_ENTRY, LEGACY_SOURCE_ENTRY } from './source-entries';
+export {
+  parseZavodCarouselManifest,
+  type ZavodCarouselManifest,
+  type ZavodCarouselMedia,
+  type ZavodCarouselSlide,
+} from './zavod-package';
 
 export const DesignParam = z.discriminatedUnion('type', [
   z.object({
