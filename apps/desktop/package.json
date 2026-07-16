@@ -2,13 +2,13 @@
   "name": "@open-codesign/desktop",
   "version": "0.2.1",
   "private": true,
-  "description": "Prompt-to-design desktop app for HTML prototypes, decks, and marketing assets.",
-  "author": "Open CoDesign Maintainers <maintainers@opencowork.ai>",
+  "description": "Desktop carousel composition studio for Zavod creators.",
+  "author": "Zavod Studio <hello@zavod.app>",
   "type": "module",
   "main": "./out/main/index.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OpenCoworkAI/open-codesign.git"
+    "url": "git+https://github.com/n3at18/zavod-studio.git"
   },
   "scripts": {
     "dev": "node scripts/dev.cjs",

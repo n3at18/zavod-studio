@@ -1,5 +1,5 @@
-appId: ai.opencowork.codesign
-productName: Open CoDesign
+appId: com.zavod.carousel-studio
+productName: Zavod Studio
 # Declare the publish target explicitly so electron-builder's updater-info
 # machinery (channels, provider, latest.yml) has something non-null to hang
 # on — otherwise NSIS packaging crashes with "Cannot read properties of null
@@ -7,8 +7,8 @@ productName: Open CoDesign
 # electron-builder with `--publish never`, so nothing is actually uploaded.
 publish:
   - provider: github
-    owner: OpenCoworkAI
-    repo: open-codesign
+    owner: n3at18
+    repo: zavod-studio
 directories:
   buildResources: resources
   output: release
@@ -37,7 +37,7 @@ mac:
   hardenedRuntime: true
   gatekeeperAssess: false
   notarize: false
-  artifactName: open-codesign-${version}-${arch}.${ext}
+  artifactName: zavod-studio-${version}-${arch}.${ext}
   target:
     - target: dmg
       arch: [arm64, x64]
@@ -67,14 +67,14 @@ win:
   # Windows package-manager channels have different needs: winget installs the
   # NSIS setup exe, while Scoop should consume a plain portable zip so it does
   # not have to unpack electron-builder's nested NSIS payload.
-  artifactName: open-codesign-${version}-${arch}.${ext}
+  artifactName: zavod-studio-${version}-${arch}.${ext}
   target:
     - target: nsis
       arch: [x64, arm64]
     - target: zip
       arch: [x64, arm64]
 nsis:
-  artifactName: open-codesign-${version}-${arch}-setup.${ext}
+  artifactName: zavod-studio-${version}-${arch}-setup.${ext}
   oneClick: false
   allowToChangeInstallationDirectory: true
 linux:
@@ -86,27 +86,27 @@ linux:
   # into two args and the generated spec file ends up at "Open CoDesign.spec"
   # which rpmbuild then refuses to read. Scoped to `linux.` so the macOS
   # `.app` bundle and Windows `.exe` keep their pretty "Open CoDesign" name.
-  executableName: open-codesign
+  executableName: zavod-studio
   # `maintainer`, `vendor`, `synopsis`, and `description` are REQUIRED metadata
   # for deb/rpm. electron-builder falls back to `author@noreply.github.com` and
   # "Unknown" when they're missing, which causes lintian warnings and gets the
   # package rejected by strict apt mirrors. Values kept in sync with
   # opencowork.ai's other published contacts (security@, conduct@).
-  maintainer: Open CoDesign Maintainers <maintainers@opencowork.ai>
-  vendor: OpenCoworkAI
+  maintainer: Zavod Studio <hello@zavod.app>
+  vendor: Zavod
   # `synopsis` is the deb `Description:` one-liner and the rpm `Summary:`
   # field. Debian convention says no trailing period — lintian emits
   # "synopsis-ends-with-a-full-stop" if you add one.
-  synopsis: Prompt-to-design desktop app for HTML prototypes, decks, and marketing assets
+  synopsis: Desktop TikTok carousel composition studio
   # Single-line description: fpm passes it through as a shell arg and some
   # rpmbuild paths choke on embedded newlines even when the arg is quoted.
-  description: Open CoDesign turns natural-language prompts into interactive HTML prototypes, PDF-ready slide decks, and marketing assets. Multi-provider model support (Anthropic, OpenAI, Google Gemini, DeepSeek, local Ollama, any OpenAI-compatible endpoint), BYOK, local-first storage, no telemetry.
+  description: Zavod Studio turns Zavod's daily reach-first carousel concepts into editable TikTok slide sets with local-first composition and export.
   # Hardcode `x64` (not ${arch}) because electron-builder substitutes ${arch}
   # differently per Linux target convention (AppImage → x86_64, deb → amd64,
   # rpm → x86_64). SmartDownload.vue + Homebrew cask + Flatpak manifest all
   # reference `-x64.ext`; picking a fixed literal keeps them in sync. We
   # only ship one Linux arch, so this is safe until we add arm64.
-  artifactName: open-codesign-${version}-x64.${ext}
+  artifactName: zavod-studio-${version}-x64.${ext}
   target:
     - target: AppImage
       arch: [x64]
@@ -132,8 +132,8 @@ snap:
 deb:
   fpm:
     - "--name"
-    - "open-codesign"
+    - "zavod-studio"
 rpm:
   fpm:
     - "--name"
-    - "open-codesign"
+    - "zavod-studio"
